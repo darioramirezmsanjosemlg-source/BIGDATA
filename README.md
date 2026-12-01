@@ -34,8 +34,8 @@ Todos los comandos se ejecutan desde la raíz del repositorio.
    uv run scripts/reproduce.py --check
    ```
 
-   Tiene que terminar en **REPRODUCIBLE**. Las consultas `09` a `15` leen las predicciones del modelo ya
-   guardadas en `results/predictions.csv`, así que este paso no necesita ejecutar el modelo.
+   Tiene que terminar en **REPRODUCIBLE**. Las consultas `09` a `20` leen las predicciones del modelo ya
+   guardadas en `results/predictions.csv` y `results/predictions_repeated.csv`, así que este paso no necesita ejecutar el modelo.
 
 4. *(Opcional, lento)* Volver a generar las predicciones del modelo de sentimiento (12.000 reseñas;
    unos 20-30 minutos en un portátil sin GPU; descarga el modelo, ~700 MB, la primera vez):

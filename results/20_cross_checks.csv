@@ -1,0 +1,9 @@
+check_name,value
+cells_language_x_stars,30
+predictions_repeated_rows,7048
+reviews_total,1200000
+reviews_with_repeated_body_all_languages,13101
+reviews_with_repeated_body_de_en_es_fr,7048
+sample_de_en_es_fr,8000
+sample_de_en_es_fr_repeated_body,71
+sample_de_en_es_fr_unique_body,7929

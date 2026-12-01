@@ -39,10 +39,10 @@ de sentimiento. Por eso lo que se mide es la coincidencia **modelo↔autor**: un
      textos largos dominan el tiempo. El recorte afecta a entre el 0,05 % y el 0,65 % de la muestra en de/en/es/fr
      (n = 2.000 por idioma) y al 2,65 % en ja (`15`).
    - Duración: 1.212 s la muestra principal y 199 s los textos repetidos (`results/predictions*_meta.json`).
-4. Análisis con SQL (`09`-`19`). Métricas: `pct_exact` (estrellas exactas), `pct_within_1` (error de 1 estrella como
+4. Análisis con SQL (`09`-`19`) y cuadres de totales (`20`). Métricas: `pct_exact` (estrellas exactas), `pct_within_1` (error de 1 estrella como
    mucho), `mean_signed_error` (media de predichas − reales; > 0 = el modelo puntúa más alto que el autor) y margen de
    error al 95 % (`pct_exact_ci95`, aproximación normal) donde se comparan grupos.
-5. `scripts/reproduce.py` ejecuta las 19 consultas, guarda `results/*.csv` y las huellas, y con `--check` comprueba que salen iguales.
+5. `scripts/reproduce.py` ejecuta las 20 consultas, guarda `results/*.csv` y las huellas, y con `--check` comprueba que salen iguales.
 
 ## 4. Resultados
 
@@ -141,14 +141,15 @@ de la categoría, y la longitud solo tiene un efecto pequeño, claro únicamente
 
 | Resultado | Comprobación |
 |---|---|
-| Diseño equilibrado (`02`) | 30 celdas × 40.000 = 1.200.000 = total de `01`. |
-| Reseñas con texto repetido (`05`) | La suma por idioma (13.101) coincide con una consulta exploratoria independiente sobre toda la tabla. |
+| Diseño equilibrado (`02`) | 30 celdas (`20`) × 40.000 = 1.200.000 = total de `01`. |
+| Reseñas con texto repetido (`05`) | La suma por idioma de `05` coincide con el total calculado sobre toda la tabla sin agrupar por idioma: 13.101 (`20`). |
 | Precisión por idioma (`09`) | Recalculada en pandas uniendo `predictions.csv` con la base, sin SQL: coincide en todos los idiomas. La muestra tiene 400 filas en cada una de las 30 celdas y ningún `row_id` repetido. |
 | Coherencia con `18` | Errores de 2 o más estrellas en de: 140 de 2.000 → 93,0 % a ±1, igual que en `09`. |
 | Plausibilidad del modelo | La ficha del modelo da 58-67 % exacto y 93-95 % a ±1 en sus idiomas; aquí salen 55,90-58,50 % y 92,05-93,10 %, algo por debajo y no sospechosamente alto. |
-| Textos repetidos (`16`) | Repetidos: 7.048 = suma de `05` en de/en/es/fr. Únicos: 7.929 = 8.000 de la muestra menos 71 repetidos (`14`). |
+| Textos repetidos (`16`) | Repetidos: 7.048 filas en `predictions_repeated.csv` = reseñas repetidas de de/en/es/fr en el corpus. Únicos: 7.929 = 8.000 de la muestra menos 71 repetidos. Todo en `20`. |
 | Interpretación de la subpregunta 5 | Revisión manual de los textos más frecuentes con 3 estrellas (`19`). |
-| Reproducibilidad | `uv run scripts/reproduce.py --check` → REPRODUCIBLE con las 19 consultas. |
+| Reproducibilidad | `uv run scripts/reproduce.py --check` → REPRODUCIBLE con las 20 consultas, también desde una copia limpia del repositorio (sin `data/` ni entorno previo). |
+| MCP en solo lectura | El servidor arrancado con `.mcp.json.example` responde a `SELECT` (40.000 por idioma y estrella) y rechaza `CREATE TABLE` y `DELETE` con «attached in read-only mode». |
 
 ## 6. Limitaciones
 

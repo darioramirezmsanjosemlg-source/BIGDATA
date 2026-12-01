@@ -8,8 +8,6 @@
 - Ejecuta Python siempre con `uv run`. No instales paquetes fuera de `pyproject.toml`.
 
 ## Reglas de trabajo (síguelas siempre)
-<!-- Cada regla con su MOTIVO en los datos o en el método. Mínimo 6, máximo 200 líneas en total.
-     Las reglas sobre los datos se completan después del perfilado (día 2). -->
 1. Usa DuckDB (SQL) y trae a Python solo resultados, nunca la tabla.
    Motivo: 1.200.000 filas con texto largo no caben con holgura en pandas en un portátil de 8 GB.
 2. Abre la base en solo lectura y no modifiques `data/`.
