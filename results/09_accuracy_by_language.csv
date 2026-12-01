@@ -1,0 +1,7 @@
+language,model_supports_language,n,pct_exact,pct_within_1,mean_signed_error
+de,True,2000,58.5,93.0,0.001
+en,True,2000,56.05,93.1,-0.085
+es,True,2000,56.6,92.05,-0.024
+fr,True,2000,55.9,92.5,-0.038
+ja,False,2000,34.2,73.1,-0.08
+zh,False,2000,37.95,74.15,-0.616

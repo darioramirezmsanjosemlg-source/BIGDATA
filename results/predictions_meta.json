@@ -1,0 +1,17 @@
+{
+  "model": "nlptown/bert-base-multilingual-uncased-sentiment",
+  "model_revision": "8f6f4e3a8f70be4b65d3a4a8762b6d781cda240d",
+  "per_cell": 400,
+  "max_tokens": 256,
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "ja",
+    "zh"
+  ],
+  "n_predictions": 12000,
+  "sampling": "por (language, stars): las per_cell filas con menor hash(review_id)",
+  "seconds_last_run": 1212
+}

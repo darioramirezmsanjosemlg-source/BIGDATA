@@ -1,0 +1,2 @@
+n_reviews,distinct_review_id,distinct_product_id,distinct_reviewer_id,distinct_categories,body_null,body_empty,title_null,stars_null,language_null,category_null,id_null
+1200000,1200000,963043,1098290,31,0,0,43,0,0,0,0

@@ -1,0 +1,25 @@
+{
+  "dataset_revision": "190acc6408a383fcaed0578c105d688b720cd4f2",
+  "splits": "train",
+  "sample_rows": null,
+  "total_rows": 1200000,
+  "queries": {
+    "01_profile_overview": "b9bdd4d3dc1afc81",
+    "02_stars_by_language": "c1feef359f03d7a5",
+    "03_category_by_language": "fbeb271ab078279c",
+    "04_text_length_by_language": "e4febb228fc01260",
+    "05_duplicate_texts": "e3b311ecbae52356",
+    "06_top_duplicate_texts": "cb962d1f9e2c6b0b",
+    "07_script_vs_language": "2c573b5ae07bbf54",
+    "08_reviewers_products": "36083bc62f2d7193",
+    "09_accuracy_by_language": "0dfeb46397de1f4d",
+    "10_confusion_by_language": "28e51ac3b5c3be1a",
+    "11_accuracy_by_true_stars": "7369108ee6a4494a",
+    "12_accuracy_by_category": "e319e1f7b1f57867",
+    "13_accuracy_by_length_quartile": "779d5101e565c375",
+    "14_accuracy_by_repeated_text": "3519e6a1b9153228",
+    "15_truncated_texts": "5c66162a25718676",
+    "16_repeated_vs_unique_by_stars": "478a25fa51a790db",
+    "17_repeated_vs_unique_by_language": "d7fee1f9d21d87f8"
+  }
+}

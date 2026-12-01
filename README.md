@@ -34,9 +34,23 @@ Todos los comandos se ejecutan desde la raíz del repositorio.
    uv run scripts/reproduce.py --check
    ```
 
-   Tiene que terminar en **REPRODUCIBLE**.
+   Tiene que terminar en **REPRODUCIBLE**. Las consultas `09` a `15` leen las predicciones del modelo ya
+   guardadas en `results/predictions.csv`, así que este paso no necesita ejecutar el modelo.
 
-<!-- TODO: añadir aquí los scripts de análisis (p. ej. clasificación de texto) en el orden en que se ejecutan. -->
+4. *(Opcional, lento)* Volver a generar las predicciones del modelo de sentimiento (12.000 reseñas;
+   unos 20-30 minutos en un portátil sin GPU; descarga el modelo, ~700 MB, la primera vez):
+
+   ```bash
+   uv run scripts/02_classify.py
+   ```
+
+   y las 7.048 reseñas con texto repetido de de/en/es/fr (unos 3-5 minutos), que usan las consultas `16` y `17`:
+
+   ```bash
+   uv run scripts/02_classify.py --repeated
+   ```
+
+   Después, `uv run scripts/reproduce.py --check` comprueba si las nuevas predicciones dan los mismos resultados.
 
 ## Desarrollo con una muestra
 

@@ -1,0 +1,7 @@
+language,n_reviews,reviews_with_repeated_body,distinct_repeated_bodies,max_copies
+de,200000,1313,454,35
+en,200000,884,310,29
+es,200000,2483,747,106
+fr,200000,2368,640,137
+ja,200000,396,193,4
+zh,200000,5657,1917,198

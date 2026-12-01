@@ -28,6 +28,13 @@ SPLIT_FILES = {
 
 SEED = 42
 
+# Modelo de sentimiento (1-5 estrellas). Entrenado SOLO en en, nl, de, fr, it, es: no cubre ja ni zh.
+SENTIMENT_MODEL = "nlptown/bert-base-multilingual-uncased-sentiment"
+SENTIMENT_MODEL_REVISION = "8f6f4e3a8f70be4b65d3a4a8762b6d781cda240d"
+MODEL_LANGUAGES = ["de", "en", "es", "fr"]
+PREDICTIONS_PATH = RESULTS_DIR / "predictions.csv"
+PREDICTIONS_META_PATH = RESULTS_DIR / "predictions_meta.json"
+
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 os.environ.setdefault("TRANSFORMERS_NO_ADVISORY_WARNINGS", "1")
 
