@@ -20,6 +20,8 @@
     "14_accuracy_by_repeated_text": "3519e6a1b9153228",
     "15_truncated_texts": "5c66162a25718676",
     "16_repeated_vs_unique_by_stars": "478a25fa51a790db",
-    "17_repeated_vs_unique_by_language": "d7fee1f9d21d87f8"
+    "17_repeated_vs_unique_by_language": "d7fee1f9d21d87f8",
+    "18_polarity_errors": "1af6d0e028a19745",
+    "19_repeated_3star_examples": "0fdb7896ef1f1b0b"
   }
 }

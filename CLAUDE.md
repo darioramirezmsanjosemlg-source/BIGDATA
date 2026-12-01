@@ -35,6 +35,10 @@
     Motivo: `nlptown/bert-base-multilingual-uncased-sentiment` solo se entrenó en en, nl, de, fr, it, es (ficha del modelo).
 12. No clasifiques textos leyéndolos tú: usa `scripts/02_classify.py` y analiza `results/predictions.csv` con SQL.
     Motivo: no escala, gasta cuota y no se puede repetir. Método en la skill `text-classification-check`.
+13. Antes de escribir una opción de línea de comandos en un script o configuración, compruébala con `--help` en la versión fijada.
+    Motivo: se escribió `--read-only` para `mcp-server-motherduck@1.1.0` y no existe (informe, sección 7).
+14. Al comparar porcentajes entre grupos, da el margen de error al 95 % y no concluyas si los márgenes se solapan.
+    Motivo: entre categorías los márgenes llegan a ±17 puntos (`results/12_accuracy_by_category.csv`).
 
 ## Formato de respuesta
 - Primero la respuesta en 2-3 líneas; después las tablas; después las limitaciones.

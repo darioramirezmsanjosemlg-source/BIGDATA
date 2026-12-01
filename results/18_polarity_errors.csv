@@ -1,0 +1,7 @@
+language,n,n_error_2plus,n_polarity_flip,pct_polarity_flip
+de,2000,140,52,2.6
+en,2000,138,60,3.0
+es,2000,159,59,2.95
+fr,2000,150,44,2.2
+ja,2000,538,312,15.6
+zh,2000,517,296,14.8
