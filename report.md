@@ -148,6 +148,7 @@ de la categoría, y la longitud solo tiene un efecto pequeño, claro únicamente
 | Plausibilidad del modelo | La ficha del modelo da 58-67 % exacto y 93-95 % a ±1 en sus idiomas; aquí salen 55,90-58,50 % y 92,05-93,10 %, algo por debajo y no sospechosamente alto. |
 | Textos repetidos (`16`) | Repetidos: 7.048 filas en `predictions_repeated.csv` = reseñas repetidas de de/en/es/fr en el corpus. Únicos: 7.929 = 8.000 de la muestra menos 71 repetidos. Todo en `20`. |
 | Interpretación de la subpregunta 5 | Revisión manual de los textos más frecuentes con 3 estrellas (`19`). |
+| Sesgo por el reparto de estrellas (`17`) | Las reseñas repetidas tienen más estrellas extremas, que son las más fáciles de acertar (`11`): en inglés, el 54,3 % de las repetidas son de 1 o 5 estrellas frente al 40,0 % de las únicas. Sin ajustar, inglés daría 63,91 % frente a 56,08 %, una ventaja aparente de 8 puntos; estandarizando por estrellas queda en 56,30 % frente a 56,09 %, sin diferencia. Por eso `16` compara estrella a estrella y `17` estandariza. |
 | Reproducibilidad | `uv run scripts/reproduce.py --check` → REPRODUCIBLE con las 20 consultas, también desde una copia limpia del repositorio (sin `data/` ni entorno previo). |
 | MCP en solo lectura | El servidor arrancado con `.mcp.json.example` responde a `SELECT` (40.000 por idioma y estrella) y rechaza `CREATE TABLE` y `DELETE` con «attached in read-only mode». |
 
@@ -180,10 +181,11 @@ de la categoría, y la longitud solo tiene un efecto pequeño, claro únicamente
    no concluyente. Se añadió `pct_exact_ci95` a `12` y `13`, y la regla 14 de `CLAUDE.md`.
 4. **Subpregunta respondida con grupos diminutos.** La primera consulta sobre textos repetidos (`14`) tenía solo
    10-23 reseñas repetidas por idioma. Se detectó con la regla de n ≥ 30 y se clasificaron todas las repetidas (`--repeated`).
-5. **Comparación sesgada por el reparto de estrellas.** Las reseñas repetidas tienen más 4 y 5 estrellas: en inglés,
-   el 54,3 % son de 1 o 5 estrellas frente al 40,0 % de las únicas (`17`). Sin corregirlo, inglés daba 63,91 % para las
-   repetidas frente a 56,08 % para las únicas, una ventaja aparente de 8 puntos. Estandarizando por estrellas queda en
-   56,30 % frente a 56,09 %: sin diferencia. Por eso `16` compara estrella a estrella y `17` estandariza.
+5. **Comprobación que dio un falso fallo.** En la revisión final contra el enunciado, una comprobación de Claude
+   (`git cat-file -e origin/main:.mcp.json.example`) informó de que `.mcp.json.example` faltaba en GitHub. Era falso,
+   probablemente por cómo Git Bash en Windows interpreta ese argumento. Se detectó al comprobarlo de otras dos formas:
+   `git ls-tree origin/main` lo listaba y la descarga directa desde GitHub respondía 200. Se añadió la regla 15 de
+   `CLAUDE.md`: un resultado inesperado se confirma por otra vía antes de actuar sobre él.
 6. **Tipo de dato.** `sum()` devolvía decimales (`200000.0`) en `05`. Se detectó al leer el CSV y se corrigió con `::BIGINT`.
 
 ## 8. Cómo reproducirlo

@@ -37,6 +37,8 @@
     Motivo: se escribió `--read-only` para `mcp-server-motherduck@1.1.0` y no existe (informe, sección 7).
 14. Al comparar porcentajes entre grupos, da el margen de error al 95 % y no concluyas si los márgenes se solapan.
     Motivo: entre categorías los márgenes llegan a ±17 puntos (`results/12_accuracy_by_category.csv`).
+15. Si una comprobación da un resultado inesperado (un fichero que falta, una cifra que no cuadra), confírmalo por otra vía antes de actuar.
+    Motivo: una comprobación con Git Bash dio por ausente `.mcp.json.example` y estaba en GitHub (informe, sección 7).
 
 ## Formato de respuesta
 - Primero la respuesta en 2-3 líneas; después las tablas; después las limitaciones.
